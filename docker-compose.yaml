@@ -1,0 +1,19 @@
+version: "3"
+services:
+  go_server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # volumes:
+    #   - ./src:/app/src
+    #   - ./config:/app/config
+    #   - ./deploy:/app/deploy
+    ports:
+      - "3333:3333"
+    env_file:
+    - path: ./.env.docker.rc
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: "50M"
